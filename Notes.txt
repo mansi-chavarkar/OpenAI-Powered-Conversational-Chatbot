@@ -1,0 +1,57 @@
+Terminal Commands to get started: 
+    - conda create -n genai python==3.11
+    - conda activate genai
+    - mkdir genai
+    - cd genai
+    - code .
+    - copy api key from here [https://docs.google.com/document/d/1Yk-NBB9NXKElOoMBaAlQ0v_33UGNUNkilm3DSlPO7-A/edit?usp=sharing]
+    - pip install openai fastapi uvicorn
+    - python main.py
+
+
+Architecture:
+    - [LLM] ---> API (openai library + key) ---> API (fastapi)
+
+context:
+    - 4096 -->(input and output) ---> 1024 output ----> 3072 input tokens
+
+    - give me the capital of india  (6 input tokens)
+    - The capital of india is NEW Delhi  (7 output tokens)
+
+pricing:
+    - input 13 INR per 1M tokens
+    - output 53 INR 1M Tokens
+
+curl command:
+
+###################################################
+
+curl --location 'http://0.0.0.0:8000/chat' \
+--header 'Content-Type: application/json' \
+--data '{
+    "conversation": [
+        {
+            "role": "user",
+            "content": "tell me your name ?"
+        },
+        {
+            "role": "assistant",
+            "content": "My name is Neo! How can I assist you today?"
+        },
+        {
+            "role": "user",
+            "content": "which company do you work for ?"
+        },
+        {
+            "role": "assistant",
+
+            "content": "I work for ExcelR. How can I help you with your queries today?"
+        },
+        {
+            "role": "user",
+            "content": "what do they do ?"
+        }
+    ]
+}'
+
+###################################################
